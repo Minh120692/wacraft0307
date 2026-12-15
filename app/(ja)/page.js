@@ -1,6 +1,7 @@
 import SitePage from "../../components/site-page";
 import SiteJsonLd from "../../components/site-json-ld";
-import defaultSections from "../../content/default/index.js";
+import { Challenges, Company, Consulting, ContactCta, Crm, Hero, Philosophy, Process, Recruitment, SalesPromotion, Statement, Works } from "../../components/corporate-sections";
+import sections from "../../content/default/index.js";
 import { featuredPosts } from "../../lib/blog";
 import { pageMetadata } from "../../lib/seo";
 
@@ -9,21 +10,25 @@ const LOCALE = "default";
 export const metadata = pageMetadata("home", LOCALE);
 
 export default function HomePage() {
-  const Hero = defaultSections.hero;
-  const About = defaultSections.about;
-  const Services = defaultSections.services;
-  const BlogHighlights = defaultSections["blog-highlights"];
-  const ContactCta = defaultSections.contact;
-  const Footer = defaultSections.footer;
+  const Footer = sections.footer;
+  const BlogHighlights = sections["blog-highlights"];
 
   return (
     <SitePage locale={LOCALE} activePage="home" footer={<Footer />}>
       <SiteJsonLd locale={LOCALE} />
-      <Hero />
-      <About />
-      <Services />
+      <Hero locale={LOCALE} />
+      <Statement locale={LOCALE} />
+      <Challenges locale={LOCALE} />
+      <Recruitment locale={LOCALE} />
+      <Consulting locale={LOCALE} />
+      <SalesPromotion locale={LOCALE} />
+      <Crm locale={LOCALE} />
+      <Works locale={LOCALE} />
+      <Philosophy locale={LOCALE} />
+      <Company locale={LOCALE} />
+      <Process locale={LOCALE} />
       <BlogHighlights posts={featuredPosts(LOCALE)} />
-      <ContactCta />
+      <ContactCta locale={LOCALE} />
     </SitePage>
   );
 }

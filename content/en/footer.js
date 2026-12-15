@@ -1,4 +1,5 @@
-import { pageHref, solutionHref } from "../../lib/site-content.js";
+import { NAV_PAGES, pageHref, solutionHref } from "../../lib/site-content.js";
+import { corporateCopy } from "../corporate.js";
 
 const LOCALE = "en";
 
@@ -27,18 +28,16 @@ export default function FooterSection() {
           </div>
 
           <div className="col-lg-2 col-6 footer-links">
-            <h4>Useful</h4>
+            <h4>Menu</h4>
             <ul>
-              <li><a href={pageHref("home", LOCALE)}>Home</a></li>
-              <li><a href={pageHref("about", LOCALE)}>About</a></li>
-              <li><a href={pageHref("solutions", LOCALE)}>Our Solutions</a></li>
-              <li><a href={pageHref("blog", LOCALE)}>Blog</a></li>
-              <li><a href={pageHref("contact", LOCALE)}>Contact</a></li>
+              {[...NAV_PAGES, "contact"].map((key) => (
+                <li key={key}><a href={pageHref(key, LOCALE)}>{corporateCopy(LOCALE).nav[key]}</a></li>
+              ))}
             </ul>
           </div>
 
           <div className="col-lg-2 col-6 footer-links">
-            <h4>Services</h4>
+            <h4>Execution services</h4>
             <ul>
               {SERVICES.map(({ key, name }) => (
                 <li key={key}><a href={solutionHref(LOCALE, key)}>{name}</a></li>

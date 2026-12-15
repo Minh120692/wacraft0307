@@ -1,0 +1,554 @@
+/* Corporate redesign (Canva "WA+CRAFTコーポレートサイト"). Every class is wc-* so it
+   leaves the legacy theme alone. */
+
+:root {
+  --wc-ink: #111;
+  --wc-navy: #16305a;
+  --wc-blue: #1f6fd1;
+  --wc-muted: #555b61;
+  --wc-line: #e3e6ea;
+  --wc-tint: #f6f7f7;
+  --wc-hero: #dff3f4;
+  --wc-dark: #2b2b2b;
+}
+
+.wc-section {
+  padding: 96px 0;
+  background: #fff;
+  color: var(--wc-ink);
+}
+
+.wc-tinted {
+  background: var(--wc-tint);
+}
+
+.wc-section h2,
+.wc-page-intro h1,
+.wc-hero h1 {
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  color: var(--wc-ink);
+}
+
+.wc-section h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+  margin-bottom: 28px;
+}
+
+.wc-section h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--wc-navy);
+}
+
+.wc-section p {
+  line-height: 1.95;
+}
+
+.wc-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--wc-navy);
+}
+
+.wc-eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: var(--wc-blue);
+}
+
+.wc-muted {
+  color: var(--wc-muted);
+}
+
+.wc-small {
+  font-size: 0.875rem;
+  margin-top: 16px;
+}
+
+.wc-narrow {
+  max-width: 760px;
+}
+
+/* Buttons and links */
+.wc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.wc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border: 1px solid var(--wc-dark);
+  border-radius: 3px;
+  background: var(--wc-dark);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.wc-btn:hover {
+  background: #000;
+  color: #fff;
+}
+
+.wc-btn-outline {
+  background: #fff;
+  color: var(--wc-dark);
+}
+
+.wc-btn-outline:hover {
+  background: var(--wc-dark);
+  color: #fff;
+}
+
+.wc-section > .container > .wc-btn,
+.wc-crm-cta {
+  margin-top: 36px;
+}
+
+.wc-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--wc-blue);
+  color: var(--wc-navy);
+  font-weight: 700;
+}
+
+/* Header contact button */
+.navmenu a.nav-contact-btn {
+  background: var(--wc-dark);
+  color: #fff !important;
+  border-radius: 3px;
+  padding: 10px 16px;
+}
+
+/* Hero */
+.wc-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 640px;
+  background: var(--wc-hero);
+}
+
+.wc-hero-text {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 140px 48px 72px;
+}
+
+.wc-hero-inner {
+  max-width: 560px;
+}
+
+.wc-hero h1 {
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  margin-bottom: 28px;
+}
+
+.wc-hero-lead {
+  line-height: 2;
+  color: #333;
+}
+
+.wc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 20px 0 0;
+  list-style: none;
+}
+
+.wc-tags li {
+  padding: 6px 10px;
+  background: #fff;
+  border: 1px solid var(--wc-line);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--wc-navy);
+}
+
+.wc-hero-figure {
+  margin: 0;
+  min-height: 100%;
+}
+
+/* Figures */
+.wc-figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+}
+
+.wc-figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wc-figure figcaption {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 0.72rem;
+  color: var(--wc-muted);
+}
+
+.wc-wide-figure {
+  height: 360px;
+  margin: 40px 0;
+}
+
+.wc-side-figure {
+  height: 100%;
+  min-height: 420px;
+}
+
+/* Page intro on menu pages */
+.wc-page-intro {
+  padding: 150px 0 56px;
+  background: var(--wc-hero);
+}
+
+.wc-page-intro h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0;
+}
+
+/* Layout helpers */
+.wc-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.wc-media-row {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 48px;
+  align-items: stretch;
+}
+
+/* Challenges */
+.wc-challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.wc-challenge {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 26px 22px;
+  background: #fff;
+  border: 1px solid var(--wc-line);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.wc-challenge:hover {
+  border-color: var(--wc-blue);
+  transform: translateY(-2px);
+}
+
+.wc-challenge strong {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: #0d4ea6;
+}
+
+.wc-challenge span {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--wc-blue);
+}
+
+/* Cards and lists */
+.wc-card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.wc-card {
+  padding: 32px 28px;
+  background: #f8f9fa;
+  border-top: 2px solid var(--wc-navy);
+}
+
+.wc-tinted .wc-card {
+  background: #fff;
+}
+
+.wc-card-block + .wc-card-block {
+  margin-top: 28px;
+}
+
+.wc-card-block p {
+  color: var(--wc-muted);
+  margin: 0;
+}
+
+.wc-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+.wc-list li {
+  position: relative;
+  padding: 9px 0 9px 18px;
+  border-bottom: 1px solid var(--wc-line);
+  color: #333;
+}
+
+.wc-list li:last-child {
+  border-bottom: 0;
+}
+
+.wc-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 19px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--wc-blue);
+}
+
+.wc-note {
+  margin-top: 16px;
+  padding: 20px 22px;
+  background: #f0f4f9;
+  border-left: 3px solid var(--wc-blue);
+}
+
+.wc-note strong {
+  color: var(--wc-navy);
+}
+
+.wc-note p {
+  margin: 4px 0 0;
+  color: #333;
+}
+
+/* Steps, values, process */
+.wc-step-grid,
+.wc-value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.wc-value-grid {
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 56px;
+}
+
+.wc-step {
+  padding: 28px 24px;
+  border: 1px solid var(--wc-line);
+}
+
+.wc-value {
+  padding-top: 20px;
+  border-top: 2px solid var(--wc-navy);
+}
+
+.wc-step p,
+.wc-value p {
+  color: var(--wc-muted);
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.wc-step-tag {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  color: var(--wc-blue);
+}
+
+.wc-process {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding: 0;
+  margin: 40px 0 0;
+  list-style: none;
+}
+
+.wc-process li {
+  padding: 22px;
+  background: #fff;
+  border: 1px solid var(--wc-line);
+  font-size: 1.02rem;
+}
+
+.wc-closing {
+  margin-top: 36px;
+  font-weight: 700;
+  color: var(--wc-navy);
+}
+
+/* Works */
+.wc-work {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 32px;
+  align-items: center;
+  padding: 36px;
+  background: var(--wc-tint);
+  border: 1px solid var(--wc-line);
+}
+
+.wc-work img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.wc-work-client {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--wc-blue);
+}
+
+/* Company */
+.wc-company {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.wc-message {
+  padding: 32px 28px;
+  background: #eef1f2;
+  border-top: 2px solid var(--wc-navy);
+}
+
+.wc-message-mark {
+  width: 64px;
+  margin-bottom: 18px;
+}
+
+.wc-message-name {
+  font-size: 1.3rem;
+  color: var(--wc-navy);
+}
+
+.wc-table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+}
+
+.wc-table th,
+.wc-table td {
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--wc-line);
+  vertical-align: top;
+  font-size: 0.92rem;
+}
+
+.wc-table th {
+  width: 28%;
+  color: var(--wc-navy);
+  font-weight: 700;
+}
+
+.wc-table td {
+  color: #333;
+}
+
+/* Contact CTA */
+.wc-contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .wc-section {
+    padding: 72px 0;
+  }
+
+  .wc-hero,
+  .wc-split,
+  .wc-media-row,
+  .wc-company,
+  .wc-contact {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .wc-hero-text {
+    justify-content: flex-start;
+    padding: 120px 24px 48px;
+  }
+
+  .wc-hero-figure {
+    height: 320px;
+  }
+
+  .wc-challenge-grid,
+  .wc-step-grid,
+  .wc-process {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wc-value-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wc-side-figure {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 575px) {
+  .wc-challenge-grid,
+  .wc-step-grid,
+  .wc-process,
+  .wc-value-grid,
+  .wc-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wc-work {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+
+  .wc-wide-figure {
+    height: 220px;
+  }
+}

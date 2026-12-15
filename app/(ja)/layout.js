@@ -1,4 +1,5 @@
 import "../../styles/legacy-inline.css";
+import "../../styles/corporate.css";
 import SiteHead from "../../components/site-head";
 import { layoutMetadata } from "../../lib/seo";
 
