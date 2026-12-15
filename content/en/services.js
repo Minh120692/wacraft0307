@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { solutionHref } from "../../lib/site-content.js";
 
 const LOCALE = "en";
@@ -67,10 +68,10 @@ export default function ServicesSection() {
                   <p className="fw-bold mb-2">{service.catch}</p>
                   <p className={service.malls ? "mb-3" : undefined}>{service.text}</p>
                   {service.malls ? <p className="small">{service.malls}</p> : null}
-                  <a href={solutionHref(LOCALE, service.key)} className="service-link">
+                  <Link href={solutionHref(LOCALE, service.key)} className="service-link">
                     <span aria-hidden="true">→</span> Learn more
                     <span className="visually-hidden"> about {service.name}</span>
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

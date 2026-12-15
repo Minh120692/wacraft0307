@@ -1,3 +1,4 @@
+import Link from "next/link";
 import BlogPostCard from "../../components/blog-post-card";
 import { pageHref } from "../../lib/site-content.js";
 
@@ -28,7 +29,7 @@ export default function BlogHighlightsSection({ posts = [] }) {
         </div>
 
         <div className="cta-section justify-content-center">
-          <a href={pageHref("blog", LOCALE)} className="btn-outline">View all posts →</a>
+          <Link href={pageHref("blog", LOCALE)} className="btn-outline">View all posts →</Link>
         </div>
       </div>
     </section>

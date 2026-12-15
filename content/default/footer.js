@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { NAV_PAGES, pageHref, solutionHref } from "../../lib/site-content.js";
 import { corporateCopy } from "../corporate.js";
 
@@ -18,9 +19,9 @@ export default function FooterSection() {
       <div className="container footer-top">
         <div className="row gy-4">
           <div className="col-lg-5 col-md-12 footer-about">
-            <a href={pageHref("home", LOCALE)} className="logo d-flex align-items-center flex-direction-column">
+            <Link href={pageHref("home", LOCALE)} className="logo d-flex align-items-center flex-direction-column">
               <img src="/assets/img/logo.svg?v=20260728" alt="WA+CRAFT logo" className="logo-img" />
-            </a>
+            </Link>
             {/* <div className="brand-text">
               <h4 className="mb-0">WA+CRAFT</h4>
               <p className="tagline mb-0" style={{ fontSize: "0.95rem", opacity: 0.85 }}>Harmony Through Craftsmanship</p>
@@ -31,7 +32,7 @@ export default function FooterSection() {
             <h4>Menu</h4>
             <ul>
               {[...NAV_PAGES, "contact"].map((key) => (
-                <li key={key}><a href={pageHref(key, LOCALE)}>{corporateCopy(LOCALE).nav[key]}</a></li>
+                <li key={key}><Link href={pageHref(key, LOCALE)}>{corporateCopy(LOCALE).nav[key]}</Link></li>
               ))}
             </ul>
           </div>
@@ -40,7 +41,7 @@ export default function FooterSection() {
             <h4>実行サービス</h4>
             <ul>
               {SERVICES.map(({ key, name }) => (
-                <li key={key}><a href={solutionHref(LOCALE, key)}>{name}</a></li>
+                <li key={key}><Link href={solutionHref(LOCALE, key)}>{name}</Link></li>
               ))}
             </ul>
           </div>

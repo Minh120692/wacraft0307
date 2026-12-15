@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageHref } from "../../lib/site-content.js";
 
 export default function AboutSection() {
@@ -17,7 +18,7 @@ export default function AboutSection() {
               <p>日本とベトナム、それぞれの強みを活かし、お客様にとっての「もうひとつのチーム」として、業務と事業の成長を支えます。</p>
 
               <div className="cta-section">
-                <a href={pageHref("about", "default")} className="btn-outline">私たちについて →</a>
+                <Link href={pageHref("about", "default")} className="btn-outline">私たちについて →</Link>
               </div>
             </div>
           </div>

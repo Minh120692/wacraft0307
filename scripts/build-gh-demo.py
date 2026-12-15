@@ -3,8 +3,8 @@
 Usage: python3 scripts/build-gh-demo.py /wacraft-redesign-demo OUTPUT_DIR
 
 Next's basePath prefixes routes and /_next assets, but plain <img src="/assets/...">
-and <a href="/..."> stay root-relative, both in the HTML and in the RSC payload that
-React renders from after hydration. This rewrites every root-relative path in
+stay root-relative, both in the HTML and in the RSC payload that
+React renders from after hydration. This rewrites those /assets/ paths in
 .html, .txt and .css files so images and links keep working under the sub-path.
 """
 
@@ -22,9 +22,10 @@ subprocess.run(["npm", "run", "build"], check=True, env={**os.environ, "NEXT_BAS
 shutil.rmtree(dest, ignore_errors=True)
 shutil.copytree("out", dest)
 
-# A quote (plain or JSON-escaped), "(" for CSS url(), or "=" for unquoted attributes,
-# then a root-relative path that is not protocol-relative and not already prefixed.
-pattern = re.compile(r'((?:\\"|["\'(=]))/(?!/|' + name + r'(?:/|"|\\|$))(?=[A-Za-z0-9_.-])')
+# Only /assets/ paths: those are plain <img>/<link> URLs that Next never prefixes.
+# Route links go through next/link, which adds basePath itself at runtime, so
+# prefixing them here would double it.
+pattern = re.compile(r'((?:\\"|["\'(=]))/(?=assets/)')
 
 changed = 0
 for root, _, files in os.walk(dest):

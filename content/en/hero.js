@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageHref } from "../../lib/site-content.js";
 
 export default function HeroSection() {
@@ -17,7 +18,7 @@ export default function HeroSection() {
                 We offer services that small and medium-sized businesses and startups can combine flexibly and scale as they grow.
               </p>
               <div className="hero-cta">
-                <a href={pageHref("contact", "en")} className="btn-primary">Contact Us →</a>
+                <Link href={pageHref("contact", "en")} className="btn-primary">Contact Us →</Link>
               </div>
             </div>
           </div>
